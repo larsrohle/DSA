@@ -21,6 +21,16 @@ bTreeNode* deep_copy(bTreeNode* root){
     return root_copy;
 }
 
+bTreeNode* mirror(bTreeNode* root) {
+    if (root == nullptr) {
+        return nullptr;
+    }
+    bTreeNode* root_copy = new bTreeNode(root->val);
+    root_copy->right = mirror(root->left);
+    root_copy->left = mirror(root->right);
+    return root_copy;
+}
+
 bool is_same_tree(bTreeNode* root1, bTreeNode* root2) {
     if ((root1 == nullptr) && (root2 == nullptr)) {
         return true;
