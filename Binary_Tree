@@ -1,0 +1,12 @@
+class bTreeNode {
+    int val;
+    bTreeNode* left;
+    bTreeNode* right;
+
+    bTreeNode(int _val) {
+        val = _val;
+        left = nullptr;
+        right = nullptr;
+    }
+
+};
