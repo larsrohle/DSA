@@ -15,7 +15,7 @@ bTreeNode* deep_copy(bTreeNode* root){
     if (root == nullptr) {
         return nullptr;
     }
-    bTreeNode* root_copy = new Node(root->val);
+    bTreeNode* root_copy = new bTreeNode(root->val);
     root_copy->left = deep_copy(root->left);
     root_copy->right = deep_copy(root->right);
     return root_copy;
