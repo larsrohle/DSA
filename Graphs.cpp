@@ -79,7 +79,7 @@ int size_of_graph(Node* root) { //Returns number of connections in graph (assume
             visited.insert(node);
             for (auto neighbour:node->neighbors) {explore(neighbour);}    
         }
-    }
+    };
 
     explore(root);
     return size / 2;
@@ -101,7 +101,7 @@ int order_of_graph(Node* root) { //Returns number of nodes in graph.
             visited.insert(node);
             for (auto neighbour:node->neighbors) {explore(neighbour);}    
         }
-    }
+    };
 
     explore(root);
     return order;
