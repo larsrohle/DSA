@@ -35,7 +35,7 @@ Node* deep_copy(Node* root) { //Create a deep copy of a graph.
         return copy_root;
     };
     return deep_copy_h(root);
-}
+};
 
 
 Node* spanning_tree(Node* root) { //Creates a spanning tree of a graph so we can use tree algorithms.
@@ -62,7 +62,7 @@ Node* spanning_tree(Node* root) { //Creates a spanning tree of a graph so we can
         return copy_root;    
     };
     return deep_copy_h(root);
-}
+};
 
 int size_of_graph(Node* root) { //Returns number of connections in graph (assumes no self connections in graph)
     std::unordered_set<Node*> visited;
