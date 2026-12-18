@@ -15,7 +15,7 @@ public:
 
 
 
-Node* deep_copy(Node* root) {
+Node* deep_copy(Node* root) { //Create a deep copy of a graph.
     std::unordered_map<Node*,Node*> copies;
     
     std::function<Node*(Node*)> deep_copy_h = [&](Node* node) -> Node* {
