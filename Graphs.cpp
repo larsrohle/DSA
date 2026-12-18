@@ -14,7 +14,6 @@ public:
 };
 
 
-
 Node* deep_copy(Node* root) { //Create a deep copy of a graph.
     std::unordered_map<Node*,Node*> copies;
     
@@ -34,9 +33,33 @@ Node* deep_copy(Node* root) { //Create a deep copy of a graph.
             copy_root->neighbors.push_back(temp);
         }
         return copy_root;
-            
     };
-
     return deep_copy_h(root);
+}
 
+
+Node* spanning_tree(Node* root) { //Creates a spanning tree of a graph so we can use tree algorithms.
+    std::unordered_map<Node*,Node*> copies;
+    
+    std::function<Node*(Node*)> deep_copy_h = [&](Node* node) -> Node* {
+        if (node == nullptr) {
+                return nullptr;
+            }
+        if (copies.count(node)){
+            return nullptr;
+        }
+
+        Node* copy_root = new Node(node->val);
+        copies.insert({node,copy_root});
+
+        for (auto neighbour:node->neighbors) {
+            Node* temp = deep_copy_h(neighbour);
+            if (temp != nullptr) {
+                copy_root->neighbors.push_back(temp);
+                
+            }
+        }
+        return copy_root;    
+    };
+    return deep_copy_h(root);
 }
