@@ -1,2 +1,2 @@
-# useful-templates
-Useful templates for Leetcode and simmilar problems.
+# DSA
+Implementations of common Data structures and functions acting on them.
