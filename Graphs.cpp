@@ -63,3 +63,47 @@ Node* spanning_tree(Node* root) { //Creates a spanning tree of a graph so we can
     };
     return deep_copy_h(root);
 }
+
+int size_of_graph(Node* root) { //Returns number of connections in graph (assumes no self connections in graph)
+    std::unordered_set<Node*> visited;
+    int size = 0;
+    
+    std::function<void(Node*)> explore = [&](Node* node) -> void {
+
+        if (node == nullptr) {
+                return;
+            }
+        
+        if ( visited.find(node) == visited.end() ){
+            size = size + node->neighbors.size();
+            visited.insert(node);
+            for (auto neighbour:node->neighbors) {explore(neighbour);}    
+        }
+    }
+
+    explore(root);
+    return size / 2;
+            
+};
+
+int order_of_graph(Node* root) { //Returns number of nodes in graph.
+    std::unordered_set<Node*> visited;
+    int order = 0;
+    
+    std::function<void(Node*)> explore = [&](Node* node) -> void {
+
+        if (node == nullptr) {
+                return;
+            }
+        
+        if ( visited.find(node) == visited.end() ){
+            order = order + 1;
+            visited.insert(node);
+            for (auto neighbour:node->neighbors) {explore(neighbour);}    
+        }
+    }
+
+    explore(root);
+    return order;
+            
+};
